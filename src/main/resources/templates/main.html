@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoHost - Главная</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css}">
+</head>
+<body>
+<!-- Боковое меню -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <i class="fas fa-play-circle"></i>
+        <span>VideoHost</span>
+    </div>
+
+    <ul class="sidebar-menu">
+        <li class="menu-item active">
+            <a href="/main">
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="#">
+                <i class="fas fa-fire"></i>
+                <span>В тренде</span>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="#">
+                <i class="fas fa-clock"></i>
+                <span>История</span>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="#">
+                <i class="fas fa-thumbs-up"></i>
+                <span>Понравившиеся</span>
+            </a>
+        </li>
+        <li class="menu-divider"></li>
+        <li class="menu-item">
+            <a href="#">
+                <i class="fas fa-film"></i>
+                <span>Подписки</span>
+            </a>
+        </li>
+        <li class="menu-item">
+            <a href="#">
+                <i class="fas fa-list"></i>
+                <span>Плейлисты</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Основной контент -->
+<main class="main-content">
+    <!-- Верхняя панель -->
+    <header class="top-bar">
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Поисковая строка -->
+        <div class="search-container">
+            <div class="search-wrapper">
+                <input type="text"
+                       class="search-input"
+                       placeholder="Поиск видео..."
+                       id="searchInput">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div class="search-suggestions"></div>
+        </div>
+
+        <!-- Кнопка фильтров -->
+        <button class="filter-btn" id="filterBtn">
+            <i class="fas fa-sliders-h"></i>
+            <span>Фильтры</span>
+        </button>
+
+        <!-- Профиль пользователя -->
+        <div class="user-profile">
+            <button class="upload-btn">
+                <i class="fas fa-upload"></i>
+                <span>Загрузить</span>
+            </button>
+
+            <div class="notifications">
+                <i class="fas fa-bell"></i>
+                <span class="badge">3</span>
+            </div>
+
+            <div class="profile-dropdown">
+                <button class="profile-btn" id="profileBtn">
+                    <img th:src="@{/static/images/default-avatar.png}" alt="Аватар">
+                </button>
+                <div class="dropdown-menu" id="profileMenu">
+                    <a href="/profile">
+                        <i class="fas fa-user"></i>
+                        Мой канал
+                    </a>
+                    <a href="#">
+                        <i class="fas fa-cog"></i>
+                        Настройки
+                    </a>
+                    <a href="#">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Панель фильтров -->
+    <div class="filter-panel" id="filterPanel">
+        <div class="filter-header">
+            <h3>Фильтры</h3>
+            <button class="close-filters" id="closeFilters">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="filter-group">
+            <label>Жанр</label>
+            <div class="filter-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" value="music"> Музыка
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="gaming"> Игры
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="education"> Образование
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="sports"> Спорт
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="entertainment"> Развлечения
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" value="tech"> Технологии
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label>Длительность</label>
+            <div class="filter-options">
+                <label class="radio-label">
+                    <input type="radio" name="duration" value="any" checked> Любая
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="duration" value="short"> Короткие (&lt; 4 мин)
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="duration" value="medium"> Средние (4-20 мин)
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="duration" value="long"> Длинные (&gt; 20 мин)
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label>Дата загрузки</label>
+            <div class="filter-options">
+                <select class="form-select">
+                    <option value="any">За всё время</option>
+                    <option value="today">Сегодня</option>
+                    <option value="week">За неделю</option>
+                    <option value="month">За месяц</option>
+                    <option value="year">За год</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label>Сортировка</label>
+            <div class="filter-options">
+                <select class="form-select">
+                    <option value="relevance">По релевантности</option>
+                    <option value="date">По дате</option>
+                    <option value="views">По просмотрам</option>
+                    <option value="rating">По рейтингу</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filter-actions">
+            <button class="apply-filters">Применить</button>
+            <button class="reset-filters">Сбросить</button>
+        </div>
+    </div>
+
+    <!-- Категории -->
+    <div class="categories">
+        <button class="category-btn active">Все</button>
+        <button class="category-btn">Музыка</button>
+        <button class="category-btn">Игры</button>
+        <button class="category-btn">Фильмы</button>
+        <button class="category-btn">Спорт</button>
+        <button class="category-btn">Технологии</button>
+        <button class="category-btn">Обучение</button>
+        <button class="category-btn">Юмор</button>
+    </div>
+
+    <!-- Сетка видео -->
+    <div class="video-grid" id="videoGrid">
+        <!-- Пример карточки видео -->
+        <div class="video-card" data-video-id="1">
+            <div class="video-thumbnail">
+                <img src="https://via.placeholder.com/320x180/1a1a2e/ffffff?text=Video+1" alt="Обложка видео">
+                <span class="video-duration">12:34</span>
+                <div class="video-overlay">
+                    <button class="watch-later">
+                        <i class="far fa-clock"></i>
+                    </button>
+                    <button class="add-to-playlist">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="video-info">
+                <div class="channel-avatar">
+                    <img src="https://via.placeholder.com/36/16213e/ffffff?text=C" alt="Канал">
+                </div>
+                <div class="video-details">
+                    <h3 class="video-title">Название видео которое может быть длинным</h3>
+                    <p class="channel-name">Название канала</p>
+                    <div class="video-stats">
+                        <span class="views">1.2M просмотров</span>
+                        <span class="separator">•</span>
+                        <span class="upload-date">2 дня назад</span>
+                    </div>
+                    <div class="video-meta">
+                            <span class="likes">
+                                <i class="fas fa-thumbs-up"></i> 15K
+                            </span>
+                        <span class="comments">
+                                <i class="fas fa-comment"></i> 234
+                            </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Еще карточки видео -->
+        <div class="video-card" data-video-id="2">
+            <div class="video-thumbnail">
+                <img src="https://via.placeholder.com/320x180/1a1a2e/ffffff?text=Video+2" alt="Обложка видео">
+                <span class="video-duration">5:21</span>
+            </div>
+            <div class="video-info">
+                <div class="channel-avatar">
+                    <img src="https://via.placeholder.com/36/16213e/ffffff?text=C" alt="Канал">
+                </div>
+                <div class="video-details">
+                    <h3 class="video-title">Еще одно интересное видео</h3>
+                    <p class="channel-name">Другой канал</p>
+                    <div class="video-stats">
+                        <span class="views">500K просмотров</span>
+                        <span class="separator">•</span>
+                        <span class="upload-date">1 неделю назад</span>
+                    </div>
+                    <div class="video-meta">
+                            <span class="likes">
+                                <i class="fas fa-thumbs-up"></i> 5.2K
+                            </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Добавьте больше карточек по необходимости -->
+    </div>
+
+    <!-- Индикатор загрузки -->
+    <div class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Загрузка видео...</p>
+    </div>
+</main>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/static/js/main.js}"></script>
+</body>
+</html>

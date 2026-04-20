@@ -1,0 +1,811 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f9f9f9;
+}
+
+/* Навигация */
+.video-nav {
+    background: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #666;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.back-btn:hover {
+    background: #f0f0f0;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo i {
+    font-size: 28px;
+    color: #ff0000;
+}
+
+.nav-logo span {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-actions button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #666;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.nav-actions button:hover {
+    background: #f0f0f0;
+}
+
+.nav-actions img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+/* Контейнер страницы */
+.video-page-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.video-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Видеоплеер */
+.video-player-container {
+    position: relative;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.video-player {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: block;
+}
+
+.custom-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.video-player-container:hover .custom-controls {
+    opacity: 1;
+}
+
+.custom-controls button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+    font-size: 16px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress-filled {
+    width: 30%;
+    height: 100%;
+    background: #ff0000;
+    border-radius: 2px;
+    position: relative;
+}
+
+.progress-filled::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: #ff0000;
+    border-radius: 50%;
+    border: 2px solid white;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.progress-bar:hover .progress-filled::after {
+    opacity: 1;
+}
+
+.time-display {
+    color: white;
+    font-size: 14px;
+}
+
+.volume-slider {
+    width: 80px;
+}
+
+.volume-slider input {
+    width: 100%;
+}
+
+/* Информация о видео */
+.video-info-section {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.video-title {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.video-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.channel-info-mini {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.channel-info-mini img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.channel-info-mini h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.subscribers-count {
+    font-size: 13px;
+    color: #666;
+}
+
+.subscribe-btn {
+    padding: 10px 20px;
+    background: #ff0000;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-left: 20px;
+}
+
+.subscribe-btn:hover {
+    background: #cc0000;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 10px 16px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 25px;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+
+.action-btn:hover {
+    background: #e0e0e0;
+}
+
+.like-btn.active {
+    background: #ff0000;
+    color: white;
+}
+
+/* Описание */
+.video-description {
+    padding: 20px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.description-preview {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.description-text {
+    color: #333;
+    line-height: 1.6;
+}
+
+.description-text.collapsed {
+    max-height: 60px;
+    overflow: hidden;
+}
+
+.description-tags {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.description-tags a {
+    color: #065fd4;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.description-tags a:hover {
+    text-decoration: underline;
+}
+
+.show-more-btn {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+/* Комментарии */
+.comments-section {
+    padding-top: 20px;
+}
+
+.comments-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.comments-header h3 {
+    font-size: 16px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.comments-sort select {
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    background: white;
+    color: #666;
+    cursor: pointer;
+}
+
+.add-comment {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.comment-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.comment-form {
+    flex: 1;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid #e0e0e0;
+    resize: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.comment-input:focus {
+    outline: none;
+    border-bottom-color: #ff0000;
+}
+
+.comment-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.emoji-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #666;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.cancel-comment {
+    padding: 8px 16px;
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.submit-comment {
+    padding: 8px 16px;
+    background: #065fd4;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.submit-comment:hover:not(:disabled) {
+    background: #0356c7;
+}
+
+.submit-comment:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.comments-list {
+    margin-top: 20px;
+}
+
+.comment {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.comment-content {
+    flex: 1;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.comment-author {
+    font-weight: 500;
+    color: #333;
+}
+
+.comment-time {
+    font-size: 12px;
+    color: #999;
+}
+
+.comment-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.comment-rating i {
+    color: #ffd700;
+    font-size: 14px;
+}
+
+.rating-text {
+    font-size: 12px;
+    color: #666;
+    margin-left: 5px;
+}
+
+.comment-text {
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.comment-actions-mini {
+    display: flex;
+    gap: 20px;
+}
+
+.comment-actions-mini button {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    padding: 5px;
+    border-radius: 20px;
+    transition: background 0.3s;
+}
+
+.comment-actions-mini button:hover {
+    background: #f0f0f0;
+}
+
+.load-more-comments {
+    width: 100%;
+    padding: 12px;
+    background: none;
+    border: 1px solid #e0e0e0;
+    border-radius: 25px;
+    color: #065fd4;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+.load-more-comments:hover {
+    background: #def1ff;
+}
+
+/* Боковая панель */
+.recommendations-sidebar {
+    width: 400px;
+}
+
+.recommendations-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.recommendations-header h3 {
+    color: #333;
+    font-size: 16px;
+}
+
+.autoplay-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 14px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 20px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #ff0000;
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.recommendations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.recommended-video {
+    display: flex;
+    gap: 10px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.recommended-video:hover {
+    background: #f0f0f0;
+}
+
+.thumbnail-container {
+    position: relative;
+    width: 168px;
+    flex-shrink: 0;
+}
+
+.thumbnail-container img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.thumbnail-container .duration {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.watch-later-overlay {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.recommended-video:hover .watch-later-overlay {
+    opacity: 1;
+}
+
+.recommended-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.recommended-channel {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+.recommended-stats {
+    font-size: 12px;
+    color: #999;
+}
+
+/* Модальное окно */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+}
+
+.modal-header {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 20px;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    border-top: 1px solid #e0e0e0;
+    padding: 20px;
+}
+
+.playlist-list {
+    margin-bottom: 20px;
+}
+
+.playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.playlist-item:hover {
+    background: #f0f0f0;
+}
+
+.playlist-item i {
+    width: 24px;
+    color: #666;
+}
+
+.create-playlist-btn {
+    width: 100%;
+    padding: 12px;
+    background: none;
+    border: 2px dashed #e0e0e0;
+    border-radius: 10px;
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.create-playlist-btn:hover {
+    border-color: #ff0000;
+    color: #ff0000;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .video-page-container {
+        flex-direction: column;
+    }
+
+    .recommendations-sidebar {
+        width: 100%;
+    }
+
+    .recommendations-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .recommended-video {
+        flex-direction: column;
+    }
+
+    .thumbnail-container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .video-page-container {
+        padding: 10px;
+    }
+
+    .video-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .channel-info-mini {
+        width: 100%;
+    }
+
+    .subscribe-btn {
+        margin-left: auto;
+    }
+
+    .action-buttons {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .action-btn span {
+        display: none;
+    }
+
+    .custom-controls {
+        padding: 5px 10px;
+    }
+
+    .volume-slider {
+        display: none;
+    }
+}
