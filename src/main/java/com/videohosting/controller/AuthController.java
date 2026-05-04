@@ -1,42 +1,37 @@
 package com.videohosting.controller;
 
+import com.videohosting.service.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import java.util.HashMap;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
+@RequiredArgsConstructor
 public class AuthController {
 
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> credentials) {
-        // ВРЕМЕННО: Принимаем любые логин/пароль
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", true);
-        response.put("message", "Login successful");
-        response.put("redirect", "/main");
-
-        return ResponseEntity.ok(response);
-    }
+    private final UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody Map<String, String> userData) {
-        // ВРЕМЕННО: Принимаем любую регистрацию
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", true);
-        response.put("message", "Registration successful");
-        response.put("redirect", "/main");
+    public ResponseEntity<?> register(@RequestBody Map<String, String> request) {
+        String username = request.get("username");
+        String email = request.get("email");
+        String password = request.get("password");
 
-        return ResponseEntity.ok(response);
-    }
+        if (username == null || email == null || password == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Все поля обязательны"));
+        }
 
-    @PostMapping("/logout")
-    public ResponseEntity<?> logout() {
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", true);
-        response.put("redirect", "/auth");
-
-        return ResponseEntity.ok(response);
+        try {
+            userService.register(username, email, password);
+            return ResponseEntity.ok().body(Map.of("message", "Регистрация успешна"));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
     }
 }

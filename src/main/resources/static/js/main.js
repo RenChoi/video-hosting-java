@@ -1,4 +1,10 @@
 $(document).ready(function() {
+
+    // Кнопка загрузки видео
+    $('.upload-btn').on('click', function() {
+        window.location.href = '/upload';
+    });
+
     // Переключение бокового меню
     $('#menuToggle').on('click', function() {
         $('#sidebar').toggleClass('collapsed');
@@ -190,7 +196,7 @@ $(document).ready(function() {
         return `
             <div class="video-card" data-video-id="${video.id}">
                 <div class="video-thumbnail">
-                    <img src="${video.thumbnail}" alt="${video.title}">
+                    <img src="${video.thumbnailUrl || 'https://via.placeholder.com/320x180/1a1a2e/ffffff?text=Video'}" alt="${video.title}">
                     <span class="video-duration">${formatDuration(video.duration)}</span>
                     <div class="video-overlay">
                         <button class="watch-later" data-video-id="${video.id}">
@@ -203,7 +209,7 @@ $(document).ready(function() {
                 </div>
                 <div class="video-info">
                     <div class="channel-avatar">
-                        <img src="${video.channelAvatar}" alt="${video.channelName}">
+                        <img src="${video.channelAvatarUrl || '/static/images/default-avatar.png'}" alt="${video.channelName}">
                     </div>
                     <div class="video-details">
                         <h3 class="video-title">${video.title}</h3>
@@ -211,17 +217,12 @@ $(document).ready(function() {
                         <div class="video-stats">
                             <span class="views">${formatViews(video.views)} просмотров</span>
                             <span class="separator">•</span>
-                            <span class="upload-date">${formatDate(video.uploadDate)}</span>
+                            <span class="upload-date">${formatDate(video.createdAt)}</span>
                         </div>
                         <div class="video-meta">
                             <span class="likes">
                                 <i class="fas fa-thumbs-up"></i> ${formatNumber(video.likes)}
                             </span>
-                            ${video.comments ? `
-                                <span class="comments">
-                                    <i class="fas fa-comment"></i> ${formatNumber(video.comments)}
-                                </span>
-                            ` : ''}
                         </div>
                     </div>
                 </div>
@@ -274,7 +275,7 @@ $(document).ready(function() {
     let isLoading = false;
     let currentPage = 0;
 
-    $(window).on('scroll', function() {
+    $(window).on('scroll.infinite', function() {
         if ($(window).scrollTop() + $(window).height() >= $(document).height() - 500) {
             if (!isLoading) {
                 loadMoreVideos();
@@ -283,24 +284,31 @@ $(document).ready(function() {
     });
 
     function loadMoreVideos() {
+        if (isLoading) return;
         isLoading = true;
-        currentPage++;
         showLoading();
 
         $.ajax({
             url: '/api/videos',
             method: 'GET',
-            data: { page: currentPage },
-            success: function(videos) {
-                if (videos.length > 0) {
-                    appendVideos(videos);
+            data: { page: currentPage, size: 12 },
+            success: function(data) {
+                // data – объект Page (поля: content, last, totalElements и т.д.)
+                if (data.content && data.content.length > 0) {
+                    appendVideos(data.content);
+                    currentPage++;
                 }
-                hideLoading();
-                isLoading = false;
+                if (data.last) {
+                    // Если это последняя страница, отключаем бесконечную прокрутку
+                    $(window).off('scroll.infinite');
+                }
             },
             error: function() {
-                hideLoading();
+                showError('Не удалось загрузить видео');
+            },
+            complete: function() {
                 isLoading = false;
+                hideLoading();
             }
         });
     }
@@ -412,4 +420,6 @@ $(document).ready(function() {
     function showError(message) {
         alert(message); // Временное решение
     }
+
+    loadMoreVideos();
 });

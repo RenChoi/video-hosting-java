@@ -68,6 +68,7 @@
         }
 
         .upload-area {
+            display: block;
             background: white;
             border-radius: 16px;
             padding: 48px;
@@ -283,7 +284,7 @@
     </div>
 
     <!-- Зона загрузки -->
-    <div class="upload-area" id="dropZone">
+    <label for="videoFileInput" class="upload-area" id="dropZone">
         <i class="fas fa-cloud-upload-alt"></i>
         <h3>Выберите файл или перетащите его сюда</h3>
         <p>MP4, MOV, AVI до 2 ГБ</p>
@@ -296,7 +297,7 @@
         <div class="progress" id="uploadProgress">
             <div class="progress-bar" role="progressbar" style="width: 0%"></div>
         </div>
-    </div>
+    </label>
 
     <!-- Форма -->
     <div class="form-card">
@@ -376,13 +377,6 @@
 
         $('#videoDescription').on('input', function() {
             $('#descCounter').text($(this).val().length);
-        });
-
-        // Открытие файла по клику на зону
-        $('.upload-area').on('click', function(e) {
-            if (!$(e.target).is('button, video, .progress-bar')) {
-                $('#videoFileInput').click();
-            }
         });
 
         // Выбор файла через input
@@ -524,7 +518,7 @@
             }
         }
 
-        // Отправка формы
+        // Отправка формы (реальная загрузка)
         $('#uploadForm').on('submit', function(e) {
             e.preventDefault();
 
@@ -539,22 +533,53 @@
                 return;
             }
 
-            // Имитация загрузки
-            $('#uploadBtn').prop('disabled', true);
-            $('#uploadBtn').html('<i class="fas fa-spinner fa-spin"></i> Загрузка...');
-            $('#uploadProgress').show();
+            const formData = new FormData();
+            formData.append('video', selectedVideoFile);
+            formData.append('title', title);
+            formData.append('description', $('#videoDescription').val());
+            formData.append('category', $('#videoCategory').val());
+            formData.append('tags', Array.from(tags).join(','));
+            if ($('#thumbnailInput')[0].files[0]) {
+                formData.append('thumbnail', $('#thumbnailInput')[0].files[0]);
+            }
 
-            let progress = 0;
-            const interval = setInterval(() => {
-                progress += 10;
-                $('.progress-bar').css('width', progress + '%');
+            const uploadBtn = $('#uploadBtn');
+            uploadBtn.prop('disabled', true);
+            uploadBtn.html('<i class="fas fa-spinner fa-spin"></i> Загрузка...');
+            const progressBar = $('.progress-bar');
+            const progressContainer = $('#uploadProgress');
+            progressContainer.show();
+            progressBar.css('width', '0%');
 
-                if (progress >= 100) {
-                    clearInterval(interval);
-                    alert('Видео успешно загружено! (демо)');
-                    window.location.href = '/channel';
+            $.ajax({
+                url: '/api/videos/upload',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                xhr: function() {
+                    const xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener('progress', function(e) {
+                        if (e.lengthComputable) {
+                            const percentComplete = Math.round((e.loaded / e.total) * 100);
+                            progressBar.css('width', percentComplete + '%');
+                            progressBar.text(percentComplete + '%');
+                        }
+                    });
+                    return xhr;
+                },
+                success: function(response) {
+                    // После успешной загрузки переходим на страницу видео
+                    window.location.href = '/video/' + response.videoId;
+                },
+                error: function(xhr) {
+                    const errMsg = xhr.responseJSON?.error || 'Ошибка загрузки видео';
+                    alert(errMsg);
+                    uploadBtn.prop('disabled', false);
+                    uploadBtn.html('<i class="fas fa-upload"></i> Загрузить видео');
+                    progressContainer.hide();
                 }
-            }, 300);
+            });
         });
     });
 </script>

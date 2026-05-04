@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Просмотр видео - VideoHost</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/static/css/video.css}">
+</head>
+<body>
+<!-- Навигация -->
+<nav class="video-nav">
+    <button class="back-btn" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    <div class="nav-logo">
+        <i class="fas fa-play-circle"></i>
+        <span>VideoHost</span>
+    </div>
+    <div class="nav-actions">
+        <button class="search-toggle">
+            <i class="fas fa-search"></i>
+        </button>
+        <button class="profile-toggle">
+            <img th:src="@{/static/images/default-avatar.png}" alt="Профиль">
+        </button>
+    </div>
+</nav>
+
+<div class="video-page-container">
+    <!-- Основной контент -->
+    <div class="video-main">
+        <!-- Видеоплеер -->
+        <div class="video-player-container">
+            <video id="videoPlayer" class="video-player" controls>
+                <source id="videoSource" src="" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+
+            <!-- Кастомные контролы плеера -->
+            <div class="custom-controls">
+                <button class="play-pause">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="progress-bar">
+                    <div class="progress-filled"></div>
+                </div>
+                <span class="time-display">0:00 / 10:00</span>
+                <button class="volume-btn">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <div class="volume-slider">
+                    <input type="range" min="0" max="100" value="100">
+                </div>
+                <button class="settings-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="fullscreen-btn">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Информация о видео -->
+        <div class="video-info-section">
+            <h1 class="video-title" id="videoTitle"></h1>
+
+            <div class="video-actions">
+                <div class="channel-info-mini">
+                    <img id="channelAvatar" src="" alt="Канал">
+                    <div>
+                        <h3 id="channelName"></h3>
+                        <p class="subscribers-count" id="channelSubs"></p>
+                    </div>
+                    <button class="subscribe-btn" id="subscribeBtn">
+                        <i class="fas fa-bell"></i>
+                        Подписаться
+                    </button>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn like-btn" id="likeBtn">
+                        <i class="far fa-thumbs-up"></i>
+                        <span id="likeCount">0</span>
+                    </button>
+                    <button class="action-btn dislike-btn">
+                        <i class="far fa-thumbs-down"></i>
+                        <span>234</span>
+                    </button>
+                    <button class="action-btn share-btn">
+                        <i class="fas fa-share"></i>
+                        <span>Поделиться</span>
+                    </button>
+                    <button class="action-btn save-btn">
+                        <i class="far fa-bookmark"></i>
+                        <span>Сохранить</span>
+                    </button>
+                    <button class="action-btn playlist-btn">
+                        <i class="fas fa-list"></i>
+                        <span>В плейлист</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Описание видео -->
+            <div class="video-description">
+                <div class="description-preview">
+                    <span id="videoViews">0</span> просмотров •
+                    <span id="videoDate"></span>
+                </div>
+                <div class="description-text" id="videoDescriptionText">
+                    <p></p>
+                </div>
+                <button class="show-more-btn">Показать больше</button>
+            </div>
+
+            <!-- Секция комментариев -->
+            <div class="comments-section">
+                <div class="comments-header">
+                    <h3>
+                        <i class="fas fa-comments"></i>
+                        <span id="commentsCount"> комментариев</span>
+                    </h3>
+                    <div class="comments-sort">
+                        <select class="form-select form-select-sm">
+                            <option>Сначала популярные</option>
+                            <option>Сначала новые</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Форма добавления комментария -->
+                <div class="add-comment">
+                    <img th:src="@{/static/images/default-avatar.png}" alt="Ваш аватар" class="comment-avatar">
+                    <div class="comment-form">
+                        <textarea
+                                class="comment-input"
+                                placeholder="Оставьте комментарий..."
+                                rows="1"
+                                id="commentInput"></textarea>
+                        <div class="comment-actions">
+                            <div class="emoji-picker">
+                                <button class="emoji-btn">
+                                    <i class="far fa-smile"></i>
+                                </button>
+                            </div>
+                            <div class="form-buttons">
+                                <button class="cancel-comment">Отмена</button>
+                                <button class="submit-comment" id="submitComment" disabled>Отправить</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Список комментариев (пока пустой) -->
+                <div class="comments-list" id="commentsList">
+                    <!-- Комментарии будут загружены позже -->
+                </div>
+
+                <button class="load-more-comments">
+                    <i class="fas fa-chevron-down"></i>
+                    Загрузить еще комментарии
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Боковая панель с рекомендациями -->
+    <aside class="recommendations-sidebar">
+        <div class="recommendations-header">
+            <h3>Рекомендации</h3>
+            <button class="autoplay-toggle">
+                <span>Автовоспроизведение</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </button>
+        </div>
+
+        <div class="recommendations-list">
+            <!-- Здесь будут динамически подгружаться рекомендации (пока статика) -->
+            <div class="recommended-video" data-video-id="rec1">
+                <div class="thumbnail-container">
+                    <img src="https://via.placeholder.com/168x94/1a1a2e/ffffff?text=Rec+1" alt="Обложка">
+                    <span class="duration">10:25</span>
+                </div>
+                <div class="video-details">
+                    <h4 class="recommended-title">Рекомендованное видео</h4>
+                    <p class="recommended-channel">Канал</p>
+                    <div class="recommended-stats">
+                        <span>234K просмотров</span>
+                        <span>•</span>
+                        <span>2 дня назад</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<!-- Модальное окно добавления в плейлист -->
+<div class="modal fade" id="playlistModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>Добавить в плейлист</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="playlist-list">
+                    <label class="playlist-item">
+                        <input type="checkbox" value="watch-later">
+                        <i class="far fa-clock"></i>
+                        <span>Смотреть позже</span>
+                    </label>
+                    <label class="playlist-item">
+                        <input type="checkbox" value="favorites">
+                        <i class="far fa-heart"></i>
+                        <span>Избранное</span>
+                    </label>
+                    <label class="playlist-item">
+                        <input type="checkbox" value="my-playlist">
+                        <i class="fas fa-list"></i>
+                        <span>Мой плейлист</span>
+                    </label>
+                </div>
+                <button class="create-playlist-btn">
+                    <i class="fas fa-plus"></i>
+                    Создать новый плейлист
+                </button>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                <button type="button" class="btn btn-primary">Сохранить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Подключаем наш новый скрипт -->
+<script th:src="@{/static/js/video.js}"></script>
+</body>
+</html>

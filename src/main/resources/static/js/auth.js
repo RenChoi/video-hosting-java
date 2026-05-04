@@ -65,11 +65,11 @@ $(document).ready(function() {
 
     // Валидация формы входа
     // ВРЕМЕННОЕ РЕШЕНИЕ - прямой переход
-    $('#loginForm').on('submit', function(e) {
-        e.preventDefault();
+    //$('#loginForm').on('submit', function(e) {
+        //e.preventDefault();
 
         // Пропускаем валидацию и сразу переходим
-        window.location.href = '/main';
+        //window.location.href = '/main';
 
         /* Закомментируйте AJAX запрос
         const username = $('#loginUsername').val().trim();
@@ -81,7 +81,7 @@ $(document).ready(function() {
             // ...
         });
         */
-    });
+    //});
 
     // Валидация формы регистрации
     $('#registerForm').on('submit', function(e) {

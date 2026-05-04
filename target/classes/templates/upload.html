@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузить видео - VideoHost</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9f9f9;
+        }
+
+        .navbar {
+            background: white;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: #ff0000;
+        }
+
+        .logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #212121;
+        }
+
+        .upload-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .upload-header {
+            margin-bottom: 24px;
+        }
+
+        .upload-header h1 {
+            font-size: 28px;
+            font-weight: 500;
+            color: #212121;
+            margin-bottom: 8px;
+        }
+
+        .upload-header p {
+            color: #606060;
+        }
+
+        .upload-area {
+            display: block;
+            background: white;
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            border: 2px dashed #d0d0d0;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 24px;
+        }
+
+        .upload-area:hover {
+            border-color: #ff0000;
+            background: #fff5f5;
+        }
+
+        .upload-area.dragover {
+            border-color: #ff0000;
+            background: #ffe6e6;
+        }
+
+        .upload-area i {
+            font-size: 64px;
+            color: #909090;
+            margin-bottom: 24px;
+        }
+
+        .upload-area h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            color: #606060;
+            font-size: 14px;
+        }
+
+        .video-preview {
+            margin-top: 24px;
+            display: none;
+        }
+
+        .video-preview video {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #212121;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .char-counter {
+            text-align: right;
+            color: #606060;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .thumbnail-preview {
+            margin-top: 12px;
+        }
+
+        .thumbnail-preview img {
+            max-width: 200px;
+            border-radius: 8px;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            min-height: 48px;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            color: #909090;
+            font-size: 16px;
+        }
+
+        .tag-remove:hover {
+            color: #ff0000;
+        }
+
+        .tag-input {
+            border: none;
+            outline: none;
+            flex: 1;
+            min-width: 120px;
+            padding: 6px 0;
+        }
+
+        .progress {
+            height: 8px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .progress-bar {
+            background: #ff0000;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .btn-primary {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #cc0000;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #212121;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .spinner-border {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <a href="/main" class="logo">
+        <i class="fab fa-youtube"></i>
+        <span>VideoHost</span>
+    </a>
+    <a href="/channel" class="btn-secondary" style="text-decoration: none;">
+        <i class="fas fa-user"></i> Мой канал
+    </a>
+</nav>
+
+<div class="upload-container">
+    <div class="upload-header">
+        <h1>Загрузите видео</h1>
+        <p>Поделитесь своим видео со всем миром</p>
+    </div>
+
+    <!-- Зона загрузки -->
+    <label for="videoFileInput" class="upload-area" id="dropZone">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <h3>Выберите файл или перетащите его сюда</h3>
+        <p>MP4, MOV, AVI до 2 ГБ</p>
+        <input type="file" id="videoFileInput" accept="video/*" style="display: none;">
+
+        <div class="video-preview" id="videoPreview">
+            <video controls id="videoPlayer"></video>
+        </div>
+
+        <div class="progress" id="uploadProgress">
+            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+        </div>
+    </label>
+
+    <!-- Форма -->
+    <div class="form-card">
+        <form id="uploadForm">
+            <div class="form-group">
+                <label class="form-label">Название видео *</label>
+                <input type="text" class="form-control" id="videoTitle" placeholder="Введите название" maxlength="100" required>
+                <div class="char-counter"><span id="titleCounter">0</span>/100</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Описание</label>
+                <textarea class="form-control" id="videoDescription" placeholder="Расскажите о вашем видео" maxlength="5000"></textarea>
+                <div class="char-counter"><span id="descCounter">0</span>/5000</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Обложка видео</label>
+                <input type="file" class="form-control" id="thumbnailInput" accept="image/*">
+                <div class="thumbnail-preview">
+                    <img id="thumbnailPreview" src="#" alt="Предпросмотр" style="display: none;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Категория</label>
+                <select class="form-select" id="videoCategory">
+                    <option value="music">Музыка</option>
+                    <option value="gaming">Игры</option>
+                    <option value="education">Образование</option>
+                    <option value="entertainment">Развлечения</option>
+                    <option value="sports">Спорт</option>
+                    <option value="tech">Технологии</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Теги</label>
+                <div class="tag-container" id="tagContainer">
+                    <input type="text" class="tag-input" id="tagInput" placeholder="Введите тег и нажмите Enter" maxlength="30">
+                </div>
+                <input type="hidden" id="tagsHidden" name="tags">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Видимость</label>
+                <select class="form-select" id="videoVisibility">
+                    <option value="public">Публичное (доступно всем)</option>
+                    <option value="unlisted">Доступ по ссылке</option>
+                    <option value="private">Приватное (только вы)</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="uploadBtn" disabled>
+                    <i class="fas fa-upload"></i> Загрузить видео
+                </button>
+                <button type="button" class="btn-secondary" id="draftBtn">
+                    <i class="far fa-save"></i> Сохранить черновик
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    $(document).ready(function() {
+        const tags = new Set();
+        let selectedVideoFile = null;
+
+        // Счетчики символов
+        $('#videoTitle').on('input', function() {
+            $('#titleCounter').text($(this).val().length);
+        });
+
+        $('#videoDescription').on('input', function() {
+            $('#descCounter').text($(this).val().length);
+        });
+
+        // Выбор файла через input
+        $('#videoFileInput').on('change', function() {
+            if (this.files.length > 0) {
+                handleVideoFile(this.files[0]);
+            }
+        });
+
+        // Drag & Drop
+        const dropZone = $('#dropZone');
+
+        dropZone.on('dragover', function(e) {
+            e.preventDefault();
+            dropZone.addClass('dragover');
+        });
+
+        dropZone.on('dragleave', function() {
+            dropZone.removeClass('dragover');
+        });
+
+        dropZone.on('drop', function(e) {
+            e.preventDefault();
+            dropZone.removeClass('dragover');
+
+            const files = e.originalEvent.dataTransfer.files;
+            if (files.length > 0) {
+                handleVideoFile(files[0]);
+            }
+        });
+
+        function handleVideoFile(file) {
+            if (!file.type.startsWith('video/')) {
+                alert('Пожалуйста, выберите видео файл');
+                return;
+            }
+
+            selectedVideoFile = file;
+
+            // Предпросмотр
+            const video = $('#videoPlayer')[0];
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            $('#videoPreview').show();
+
+            // Активируем кнопку
+            $('#uploadBtn').prop('disabled', false);
+
+            // Автоматически заполняем название
+            if (!$('#videoTitle').val()) {
+                const fileName = file.name.replace(/\.[^/.]+$/, "");
+                $('#videoTitle').val(fileName);
+                $('#titleCounter').text(fileName.length);
+            }
+        }
+
+        // Предпросмотр обложки
+        $('#thumbnailInput').on('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#thumbnailPreview').attr('src', e.target.result).show();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Работа с тегами
+        $('#tagInput').on('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+
+                const tag = $(this).val().trim();
+                if (tag && !tags.has(tag) && tags.size < 10) {
+                    tags.add(tag);
+                    addTagElement(tag);
+                    updateTagsHidden();
+                }
+                $(this).val('');
+            }
+        });
+
+        function addTagElement(tag) {
+            const tagElement = $(`
+                <span class="tag">
+                    ${tag}
+                    <span class="tag-remove" data-tag="${tag}">×</span>
+                </span>
+            `);
+
+            $('#tagInput').before(tagElement);
+
+            tagElement.find('.tag-remove').on('click', function() {
+                const tagToRemove = $(this).data('tag');
+                tags.delete(tagToRemove);
+                tagElement.remove();
+                updateTagsHidden();
+            });
+        }
+
+        function updateTagsHidden() {
+            $('#tagsHidden').val(Array.from(tags).join(','));
+        }
+
+        // Сохранение черновика
+        $('#draftBtn').on('click', function() {
+            const draft = {
+                title: $('#videoTitle').val(),
+                description: $('#videoDescription').val(),
+                category: $('#videoCategory').val(),
+                tags: Array.from(tags),
+                visibility: $('#videoVisibility').val()
+            };
+
+            console.log('Черновик сохранен:', draft);
+            alert('Черновик сохранен в localStorage');
+            localStorage.setItem('videoDraft', JSON.stringify(draft));
+        });
+
+        // Загрузка черновика
+        const savedDraft = localStorage.getItem('videoDraft');
+        if (savedDraft) {
+            const draft = JSON.parse(savedDraft);
+            $('#videoTitle').val(draft.title || '');
+            $('#videoDescription').val(draft.description || '');
+            $('#videoCategory').val(draft.category || 'music');
+            $('#videoVisibility').val(draft.visibility || 'public');
+
+            $('#titleCounter').text(draft.title?.length || 0);
+            $('#descCounter').text(draft.description?.length || 0);
+
+            if (draft.tags) {
+                draft.tags.forEach(tag => {
+                    tags.add(tag);
+                    addTagElement(tag);
+                });
+                updateTagsHidden();
+            }
+        }
+
+        // Отправка формы (реальная загрузка)
+        $('#uploadForm').on('submit', function(e) {
+            e.preventDefault();
+
+            if (!selectedVideoFile) {
+                alert('Выберите видео файл');
+                return;
+            }
+
+            const title = $('#videoTitle').val().trim();
+            if (!title) {
+                alert('Введите название видео');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('video', selectedVideoFile);
+            formData.append('title', title);
+            formData.append('description', $('#videoDescription').val());
+            formData.append('category', $('#videoCategory').val());
+            formData.append('tags', Array.from(tags).join(','));
+            if ($('#thumbnailInput')[0].files[0]) {
+                formData.append('thumbnail', $('#thumbnailInput')[0].files[0]);
+            }
+
+            const uploadBtn = $('#uploadBtn');
+            uploadBtn.prop('disabled', true);
+            uploadBtn.html('<i class="fas fa-spinner fa-spin"></i> Загрузка...');
+            const progressBar = $('.progress-bar');
+            const progressContainer = $('#uploadProgress');
+            progressContainer.show();
+            progressBar.css('width', '0%');
+
+            $.ajax({
+                url: '/api/videos/upload',
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                xhr: function() {
+                    const xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener('progress', function(e) {
+                        if (e.lengthComputable) {
+                            const percentComplete = Math.round((e.loaded / e.total) * 100);
+                            progressBar.css('width', percentComplete + '%');
+                            progressBar.text(percentComplete + '%');
+                        }
+                    });
+                    return xhr;
+                },
+                success: function(response) {
+                    // После успешной загрузки переходим на страницу видео
+                    window.location.href = '/video/' + response.videoId;
+                },
+                error: function(xhr) {
+                    const errMsg = xhr.responseJSON?.error || 'Ошибка загрузки видео';
+                    alert(errMsg);
+                    uploadBtn.prop('disabled', false);
+                    uploadBtn.html('<i class="fas fa-upload"></i> Загрузить видео');
+                    progressContainer.hide();
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
