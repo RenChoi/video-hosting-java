@@ -19,12 +19,15 @@
         <span>VideoHost</span>
     </div>
     <div class="nav-actions">
-        <button class="search-toggle">
-            <i class="fas fa-search"></i>
-        </button>
-        <button class="profile-toggle">
-            <img th:src="@{/static/images/default-avatar.png}" alt="Профиль">
-        </button>
+        <div class="profile-dropdown">
+            <button class="profile-btn" id="videoProfileBtn">
+                <img id="videoProfileAvatar" src="/static/images/default-avatar.png" alt="Профиль">
+            </button>
+            <div class="dropdown-menu" id="videoProfileMenu">
+                <a href="/channel"><i class="fas fa-user"></i> Мой канал</a>
+                <a href="#" id="videoLogoutLink"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+            </div>
+        </div>
     </div>
 </nav>
 
@@ -37,29 +40,6 @@
                 <source id="videoSource" src="" type="video/mp4">
                 Ваш браузер не поддерживает видео.
             </video>
-
-            <!-- Кастомные контролы плеера -->
-            <div class="custom-controls">
-                <button class="play-pause">
-                    <i class="fas fa-play"></i>
-                </button>
-                <div class="progress-bar">
-                    <div class="progress-filled"></div>
-                </div>
-                <span class="time-display">0:00 / 10:00</span>
-                <button class="volume-btn">
-                    <i class="fas fa-volume-up"></i>
-                </button>
-                <div class="volume-slider">
-                    <input type="range" min="0" max="100" value="100">
-                </div>
-                <button class="settings-btn">
-                    <i class="fas fa-cog"></i>
-                </button>
-                <button class="fullscreen-btn">
-                    <i class="fas fa-expand"></i>
-                </button>
-            </div>
         </div>
 
         <!-- Информация о видео -->
@@ -84,21 +64,22 @@
                         <i class="far fa-thumbs-up"></i>
                         <span id="likeCount">0</span>
                     </button>
-                    <button class="action-btn dislike-btn">
+                    <button class="action-btn dislike-btn" id="dislikeBtn">
                         <i class="far fa-thumbs-down"></i>
-                        <span>234</span>
+                        <span id="dislikeCount">0</span>
                     </button>
-                    <button class="action-btn share-btn">
-                        <i class="fas fa-share"></i>
-                        <span>Поделиться</span>
-                    </button>
-                    <button class="action-btn save-btn">
-                        <i class="far fa-bookmark"></i>
-                        <span>Сохранить</span>
-                    </button>
-                    <button class="action-btn playlist-btn">
+                    <button class="action-btn playlist-btn" id="addToPlaylistBtn">
                         <i class="fas fa-list"></i>
                         <span>В плейлист</span>
+                    </button>
+                </div>
+
+                <div class="owner-actions" style="display:none; margin-top:10px;">
+                    <button class="btn btn-outline-secondary btn-sm" id="editVideoBtn">
+                        <i class="fas fa-pen"></i> Редактировать
+                    </button>
+                    <button class="btn btn-outline-danger btn-sm" id="deleteVideoBtn">
+                        <i class="fas fa-trash"></i> Удалить
                     </button>
                 </div>
             </div>
@@ -122,17 +103,11 @@
                         <i class="fas fa-comments"></i>
                         <span id="commentsCount"> комментариев</span>
                     </h3>
-                    <div class="comments-sort">
-                        <select class="form-select form-select-sm">
-                            <option>Сначала популярные</option>
-                            <option>Сначала новые</option>
-                        </select>
-                    </div>
                 </div>
 
                 <!-- Форма добавления комментария -->
                 <div class="add-comment">
-                    <img th:src="@{/static/images/default-avatar.png}" alt="Ваш аватар" class="comment-avatar">
+                    <img id="myCommentAvatar" src="/static/images/default-avatar.png" alt="Ваш аватар" class="comment-avatar">
                     <div class="comment-form">
                         <textarea
                                 class="comment-input"
@@ -140,11 +115,6 @@
                                 rows="1"
                                 id="commentInput"></textarea>
                         <div class="comment-actions">
-                            <div class="emoji-picker">
-                                <button class="emoji-btn">
-                                    <i class="far fa-smile"></i>
-                                </button>
-                            </div>
                             <div class="form-buttons">
                                 <button class="cancel-comment">Отмена</button>
                                 <button class="submit-comment" id="submitComment" disabled>Отправить</button>
@@ -166,38 +136,37 @@
         </div>
     </div>
 
-    <!-- Боковая панель с рекомендациями -->
-    <aside class="recommendations-sidebar">
-        <div class="recommendations-header">
-            <h3>Рекомендации</h3>
-            <button class="autoplay-toggle">
-                <span>Автовоспроизведение</span>
-                <label class="switch">
-                    <input type="checkbox" checked>
-                    <span class="slider"></span>
-                </label>
-            </button>
-        </div>
-
-        <div class="recommendations-list">
-            <!-- Здесь будут динамически подгружаться рекомендации (пока статика) -->
-            <div class="recommended-video" data-video-id="rec1">
-                <div class="thumbnail-container">
-                    <img src="https://via.placeholder.com/168x94/1a1a2e/ffffff?text=Rec+1" alt="Обложка">
-                    <span class="duration">10:25</span>
+    <!-- Модальное окно редактирования видео -->
+    <div class="modal fade" id="editVideoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Редактировать видео</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="video-details">
-                    <h4 class="recommended-title">Рекомендованное видео</h4>
-                    <p class="recommended-channel">Канал</p>
-                    <div class="recommended-stats">
-                        <span>234K просмотров</span>
-                        <span>•</span>
-                        <span>2 дня назад</span>
-                    </div>
+                <div class="modal-body">
+                    <form id="editVideoForm">
+                        <div class="mb-3">
+                            <label class="form-label">Название</label>
+                            <input type="text" class="form-control" id="editTitle" maxlength="100">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Описание</label>
+                            <textarea class="form-control" id="editDescription" rows="3" maxlength="5000"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Новая обложка (необязательно)</label>
+                            <input type="file" class="form-control" id="editThumbnail" accept="image/*">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" id="saveEditBtn">Сохранить</button>
                 </div>
             </div>
         </div>
-    </aside>
+    </div>
 </div>
 
 <!-- Модальное окно добавления в плейлист -->
@@ -209,31 +178,21 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <div class="playlist-list">
-                    <label class="playlist-item">
-                        <input type="checkbox" value="watch-later">
-                        <i class="far fa-clock"></i>
-                        <span>Смотреть позже</span>
-                    </label>
-                    <label class="playlist-item">
-                        <input type="checkbox" value="favorites">
-                        <i class="far fa-heart"></i>
-                        <span>Избранное</span>
-                    </label>
-                    <label class="playlist-item">
-                        <input type="checkbox" value="my-playlist">
-                        <i class="fas fa-list"></i>
-                        <span>Мой плейлист</span>
-                    </label>
+                <!-- Список существующих плейлистов -->
+                <div class="playlist-list"></div>
+
+                <!-- Создание нового плейлиста -->
+                <div class="input-group mt-3">
+                    <input type="text" id="newPlaylistName" class="form-control"
+                           placeholder="Название нового плейлиста" maxlength="100">
+                    <button class="btn btn-outline-primary" id="createPlaylistBtn">
+                        <i class="fas fa-plus"></i> Создать
+                    </button>
                 </div>
-                <button class="create-playlist-btn">
-                    <i class="fas fa-plus"></i>
-                    Создать новый плейлист
-                </button>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
-                <button type="button" class="btn btn-primary">Сохранить</button>
+                <button type="button" class="btn btn-primary" id="saveToPlaylistBtn">Сохранить</button>
             </div>
         </div>
     </div>

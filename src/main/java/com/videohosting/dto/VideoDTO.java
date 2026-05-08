@@ -20,5 +20,12 @@ public class VideoDTO {
     private int subscribersCount;
     private LocalDateTime createdAt;
     private int likes;
+    private int dislikes;
     private long commentsCount;
+    private String ownerUsername;
+    private String userReaction;
+    public VideoDTO withUserReaction(String userReaction) {
+        this.userReaction = userReaction;
+        return this;
+    }
 }

@@ -6,387 +6,7 @@
     <title>Мой канал - VideoHost</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', 'Roboto', sans-serif;
-            background: #f9f9f9;
-        }
-
-        /* Навигация */
-        .navbar {
-            background: white;
-            padding: 0 20px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .navbar-left {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .menu-btn {
-            background: none;
-            border: none;
-            font-size: 20px;
-            color: #606060;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 50%;
-            transition: background 0.2s;
-        }
-
-        .menu-btn:hover {
-            background: #f0f0f0;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-        }
-
-        .logo i {
-            font-size: 28px;
-            color: #ff0000;
-        }
-
-        .logo span {
-            font-size: 20px;
-            font-weight: 600;
-            color: #212121;
-        }
-
-        .navbar-right {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .upload-btn {
-            padding: 8px 16px;
-            background: #ff0000;
-            color: white;
-            border: none;
-            border-radius: 20px;
-            font-weight: 500;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: background 0.2s;
-        }
-
-        .upload-btn:hover {
-            background: #cc0000;
-        }
-
-        .profile-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-        }
-
-        .profile-btn img {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-        }
-
-        /* Баннер канала */
-        .channel-banner {
-            height: 200px;
-            background: linear-gradient(135deg, #ff0000 0%, #ff6b00 100%);
-            position: relative;
-        }
-
-        /* Информация канала */
-        .channel-info-container {
-            background: white;
-            padding: 16px 0;
-            border-bottom: 1px solid #e5e5e5;
-        }
-
-        .channel-info-wrapper {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: flex;
-            align-items: flex-start;
-            gap: 24px;
-        }
-
-        .channel-avatar-large {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-top: -40px;
-            border: 3px solid white;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            background: white;
-        }
-
-        .channel-details {
-            flex: 1;
-        }
-
-        .channel-details h1 {
-            font-size: 24px;
-            font-weight: 500;
-            color: #212121;
-            margin-bottom: 4px;
-        }
-
-        .channel-stats {
-            color: #606060;
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .channel-description {
-            color: #212121;
-            font-size: 14px;
-            line-height: 1.5;
-            max-width: 600px;
-        }
-
-        .channel-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn-subscribe {
-            padding: 10px 20px;
-            background: #ff0000;
-            color: white;
-            border: none;
-            border-radius: 20px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-subscribe:hover {
-            background: #cc0000;
-        }
-
-        .btn-edit {
-            padding: 10px 20px;
-            background: #f0f0f0;
-            color: #212121;
-            border: none;
-            border-radius: 20px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-edit:hover {
-            background: #e0e0e0;
-        }
-
-        /* Вкладки */
-        .channel-tabs {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: flex;
-            gap: 32px;
-            border-bottom: 1px solid #e5e5e5;
-            background: white;
-        }
-
-        .channel-tab {
-            padding: 16px 0;
-            color: #606060;
-            font-weight: 500;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: all 0.2s;
-        }
-
-        .channel-tab:hover {
-            color: #212121;
-        }
-
-        .channel-tab.active {
-            color: #ff0000;
-            border-bottom-color: #ff0000;
-        }
-
-        /* Контент */
-        .channel-content {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 24px;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 24px 16px;
-        }
-
-        .video-card {
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .video-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .video-thumbnail {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            aspect-ratio: 16/9;
-            margin-bottom: 12px;
-        }
-
-        .video-thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .video-duration {
-            position: absolute;
-            bottom: 8px;
-            right: 8px;
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        .video-info {
-            display: flex;
-            gap: 12px;
-        }
-
-        .video-details h3 {
-            font-size: 15px;
-            font-weight: 500;
-            color: #212121;
-            margin-bottom: 6px;
-            line-height: 1.4;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .video-meta {
-            color: #606060;
-            font-size: 13px;
-        }
-
-        .video-meta span {
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        .empty-state i {
-            font-size: 80px;
-            color: #909090;
-            margin-bottom: 24px;
-        }
-
-        .empty-state h3 {
-            font-size: 24px;
-            font-weight: 400;
-            color: #212121;
-            margin-bottom: 12px;
-        }
-
-        .empty-state p {
-            color: #606060;
-            margin-bottom: 24px;
-        }
-
-        /* Статистика */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 24px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .stat-card h3 {
-            font-size: 32px;
-            font-weight: 500;
-            color: #212121;
-            margin-bottom: 8px;
-        }
-
-        .stat-card p {
-            color: #606060;
-            font-size: 14px;
-        }
-
-        /* Модальное окно */
-        .modal-content {
-            border-radius: 16px;
-            border: none;
-        }
-
-        .modal-header {
-            border-bottom: 1px solid #e5e5e5;
-            padding: 20px 24px;
-        }
-
-        .modal-body {
-            padding: 24px;
-        }
-
-        .form-control, .form-select {
-            border: 1px solid #d0d0d0;
-            border-radius: 8px;
-            padding: 12px;
-            font-size: 14px;
-        }
-
-        .form-control:focus {
-            border-color: #ff0000;
-            box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);
-        }
-
-        .char-counter {
-            text-align: right;
-            color: #606060;
-            font-size: 13px;
-            margin-top: 4px;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/static/css/channel.css}">
 </head>
 <body>
 <!-- Навигация -->
@@ -405,64 +25,54 @@
             <i class="fas fa-video"></i>
             <span>Создать</span>
         </button>
-        <button class="profile-btn">
-            <img src="https://via.placeholder.com/32/cccccc/ffffff?text=U" alt="Профиль">
-        </button>
+        <div class="profile-dropdown">
+            <button class="profile-btn" id="channelProfileBtn">
+                <img id="channelProfileAvatar" src="/static/images/default-avatar.png" alt="Профиль">
+            </button>
+            <div class="dropdown-menu" id="channelProfileMenu">
+                <a href="/channel"><i class="fas fa-user"></i> Мой канал</a>
+                <a href="#" id="channelLogoutLink"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+            </div>
+        </div>
     </div>
 </nav>
 
-<!-- Баннер -->
+<!-- Баннер канала -->
 <div class="channel-banner"></div>
 
-<!-- Информация канала -->
-<div class="channel-info-container">
-    <div class="channel-info-wrapper">
-        <img th:src="@{${channel.avatarUrl} ?: 'https://via.placeholder.com/80/912020/ffffff?text=CH'}"
-             alt="Аватар канала"
-             class="channel-avatar-large"
-             id="channelAvatar"
-             onerror="this.src='https://via.placeholder.com/80/912020/ffffff?text=CH'">
-        <div class="channel-details">
+<!-- Шапка канала -->
+<div class="channel-header">
+    <div class="channel-info">
+        <img src="/static/images/default-avatar.png" alt="Аватар канала"
+             class="channel-avatar-large" id="channelAvatar">
+        <div>
             <h1 id="channelNameDisplay">Мой канал</h1>
-            <div class="channel-stats">
-                <span id="subsCount">0</span> подписчиков •
-                <span id="videoCount">0</span> видео
-            </div>
-            <div class="channel-description" id="channelDescDisplay">
-                Добро пожаловать на мой канал! Здесь вы найдете интересные видео.
-            </div>
-        </div>
-        <div class="channel-actions">
+            <p id="channelSubs"></p>   <!-- например, «123 подписчика» -->
+            <p id="channelDescDisplay">Добро пожаловать!</p>
             <button class="btn-edit" onclick="openEditModal()">
                 <i class="fas fa-pen"></i> Настроить
             </button>
         </div>
     </div>
+    <div class="channel-tabs">
+        <div class="channel-tab active" data-tab="videos" onclick="switchTab('videos', event)">Видео</div>
+        <div class="channel-tab" data-tab="playlists" onclick="switchTab('playlists', event)">Плейлисты</div>
+        <div class="channel-tab" data-tab="about" onclick="switchTab('about', event)">О канале</div>
+    </div>
 </div>
 
-<!-- Вкладки -->
-<div class="channel-tabs">
-    <div class="channel-tab active" onclick="switchTab('videos')">Видео</div>
-    <div class="channel-tab" onclick="switchTab('playlists')">Плейлисты</div>
-    <div class="channel-tab" onclick="switchTab('about')">О канале</div>
-</div>
-
-<!-- Контент -->
+<!-- Контент канала -->
 <div class="channel-content">
     <!-- Вкладка Видео -->
     <div id="videos-tab">
         <div class="video-grid" id="videoGrid"></div>
+        <button id="loadMoreVideos" class="btn btn-secondary" style="display: block; margin: 20px auto;">Загрузить еще</button>
     </div>
 
     <!-- Вкладка Плейлисты -->
     <div id="playlists-tab" style="display: none;">
-        <div class="empty-state">
-            <i class="fas fa-list-ul"></i>
-            <h3>Нет плейлистов</h3>
-            <p>Создайте плейлист, чтобы организовать видео</p>
-            <button class="btn-subscribe" onclick="alert('Создание плейлиста')">
-                <i class="fas fa-plus"></i> Создать плейлист
-            </button>
+        <div class="playlists-grid" id="playlistsGrid">
+            <!-- загружаются динамически -->
         </div>
     </div>
 
@@ -482,7 +92,7 @@
                 <p>Видео</p>
             </div>
             <div class="stat-card">
-                <h3 id="joinDate">2026</h3>
+                <h3 id="joinDate">-</h3>
                 <p>Год регистрации</p>
             </div>
         </div>
@@ -526,113 +136,7 @@
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Тестовые данные
-    const mockVideos = [
-        { id: 1, title: 'Мое первое видео на канале', thumbnail: 'https://via.placeholder.com/320x180/1a1a2e/ffffff?text=Video+1', duration: '10:25', views: '1.2K', date: '2 недели назад' },
-        { id: 2, title: 'Обзор нового гаджета 2026', thumbnail: 'https://via.placeholder.com/320x180/1a1a2e/ffffff?text=Video+2', duration: '15:42', views: '3.4K', date: '1 неделю назад' },
-        { id: 3, title: 'Как я создавал этот канал', thumbnail: 'https://via.placeholder.com/320x180/1a1a2e/ffffff?text=Video+3', duration: '8:15', views: '892', date: '3 дня назад' },
-        { id: 4, title: 'Стрим: отвечаю на вопросы', thumbnail: 'https://via.placeholder.com/320x180/1a1a2e/ffffff?text=Video+4', duration: '1:25:30', views: '5.1K', date: '1 день назад' }
-    ];
+<script th:src="@{/static/js/channel.js}"></script>
 
-    // Загрузка видео
-    function loadVideos() {
-        const grid = $('#videoGrid');
-        grid.empty();
-
-        mockVideos.forEach(video => {
-            grid.append(`
-                <div class="video-card" onclick="window.location.href='/video/${video.id}'">
-                    <div class="video-thumbnail">
-                        <img src="${video.thumbnail}" alt="${video.title}">
-                        <span class="video-duration">${video.duration}</span>
-                    </div>
-                    <div class="video-info">
-                        <div class="video-details">
-                            <h3>${video.title}</h3>
-                            <div class="video-meta">
-                                <span>${video.views} просмотров</span>
-                                <span>${video.date}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `);
-        });
-
-        $('#videoCount').text(mockVideos.length);
-        $('#totalVideos').text(mockVideos.length);
-    }
-
-    // Переключение вкладок
-    function switchTab(tab) {
-        $('.channel-tab').removeClass('active');
-        $(event.target).addClass('active');
-
-        $('#videos-tab, #playlists-tab, #about-tab').hide();
-        $(`#${tab}-tab`).show();
-    }
-
-    // Открытие модалки редактирования
-    function openEditModal() {
-        $('#channelNameInput').val($('#channelNameDisplay').text());
-        $('#channelDescInput').val($('#channelDescDisplay').text());
-        $('#nameCounter').text($('#channelNameDisplay').text().length);
-        $('#descCounter').text($('#channelDescDisplay').text().length);
-        $('#editModal').modal('show');
-    }
-
-    $(document).ready(function() {
-        loadVideos();
-
-        // Счетчики символов
-        $('#channelNameInput').on('input', function() {
-            $('#nameCounter').text($(this).val().length);
-        });
-
-        $('#channelDescInput').on('input', function() {
-            $('#descCounter').text($(this).val().length);
-        });
-
-        // Предпросмотр аватара
-        $('#avatarInput').on('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    $('#avatarPreview').attr('src', e.target.result).show();
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // Сохранение изменений
-        $('#editChannelForm').on('submit', function(e) {
-            e.preventDefault();
-
-            const newName = $('#channelNameInput').val().trim();
-            const newDesc = $('#channelDescInput').val().trim();
-
-            if (newName) {
-                $('#channelNameDisplay').text(newName);
-            }
-            if (newDesc) {
-                $('#channelDescDisplay').text(newDesc);
-            }
-
-            const avatarFile = $('#avatarInput')[0].files[0];
-            if (avatarFile) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    $('#channelAvatar').attr('src', e.target.result);
-                };
-                reader.readAsDataURL(avatarFile);
-            }
-
-            $('#editModal').modal('hide');
-            alert('Изменения сохранены!');
-        });
-    });
-</script>
 </body>
 </html>

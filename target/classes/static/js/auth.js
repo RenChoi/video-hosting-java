@@ -91,7 +91,6 @@ $(document).ready(function() {
         const email = $('#regEmail').val().trim();
         const password = $('#regPassword').val();
         const confirmPassword = $('#regConfirmPassword').val();
-        const agreeTerms = $('input[name="agreeTerms"]').is(':checked');
         let isValid = true;
 
         // Валидация логина
@@ -127,12 +126,6 @@ $(document).ready(function() {
             isValid = false;
         } else {
             clearError($('#regConfirmPassword'));
-        }
-
-        // Проверка согласия с условиями
-        if (!agreeTerms) {
-            alert('Необходимо принять условия использования');
-            isValid = false;
         }
 
         if (isValid) {

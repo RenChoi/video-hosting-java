@@ -1,0 +1,17 @@
+        .channel-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .channel-card:hover { background: #f0f0f0; }
+        .channel-card img {
+            width: 56px; height: 56px; border-radius: 50%;
+        }
+        .channel-card .name { font-weight: 500; }
+        .channel-card .subs { color: #606060; font-size: 14px; }

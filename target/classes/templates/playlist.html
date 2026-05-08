@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Плейлист - VideoHost</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/static/css/playlist.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-left">
+        <a href="/channel" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <a href="/main" class="logo">
+            <i class="fab fa-youtube"></i>
+            <span>VideoHost</span>
+        </a>
+    </div>
+</nav>
+
+<div class="playlist-page-container">
+    <div id="playlistInfo">
+        <h1 id="playlistName"></h1>
+        <p id="playlistCount"></p>
+    </div>
+    <div id="playlistVideos"></div>
+    <button id="loadMoreVideos" class="btn btn-secondary" style="display:none;">Загрузить еще</button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script th:src="@{/static/js/playlist.js}"></script>
+</body>
+</html>

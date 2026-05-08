@@ -6,6 +6,7 @@ import com.videohosting.model.Video;
 import com.videohosting.repository.ChannelRepository;
 import com.videohosting.repository.UserRepository;
 import com.videohosting.repository.VideoRepository;
+import com.videohosting.service.VideoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -20,6 +21,7 @@ public class DataInitializer {
     private final ChannelRepository channelRepository;
     private final VideoRepository videoRepository;
     private final PasswordEncoder passwordEncoder;
+    private final VideoService videoService;
 
     @Bean
     CommandLineRunner init() {
@@ -32,6 +34,7 @@ public class DataInitializer {
                                     .username("default_user")
                                     .email("default@example.com")
                                     .password(passwordEncoder.encode("default123"))
+                                    .avatarUrl("/static/images/default-avatar.png")
                                     .build();
                             return userRepository.save(newUser);
                         });
@@ -39,6 +42,7 @@ public class DataInitializer {
                 Channel channel = channelRepository.findByOwner(user).orElseGet(() -> {
                     Channel newChannel = Channel.builder()
                             .name("Default Channel")
+                            .avatarUrl("/static/images/default-avatar.png")
                             .owner(user)
                             .build();
                     return channelRepository.save(newChannel);
@@ -49,13 +53,20 @@ public class DataInitializer {
                             .title("Тестовое видео " + i)
                             .description("Описание видео " + i)
                             .videoUrl("https://example.com/video" + i + ".mp4")
-                            .thumbnailUrl("https://via.placeholder.com/320x180/1a1a2e/ffffff?text=Video+" + i)
+                            .thumbnailUrl("/static/images/video-placeholder.png")
                             .duration(120 + i * 30)
                             .channel(channel)
                             .build();
                     videoRepository.save(video);
                 }
             }
+        };
+    }
+
+    @Bean
+    CommandLineRunner fixDurations() {
+        return args -> {
+            videoService.updateMissingDurations();
         };
     }
 }

@@ -39,12 +39,12 @@ public class SecurityConfig {
                         .permitAll()
                 )
                 .logout(logout -> logout
-                        .logoutUrl("/api/auth/logout")
-                        .logoutSuccessUrl("/auth?logout")
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/auth")
                         .permitAll()
                 )
                 .csrf(csrf -> csrf
-                        .ignoringRequestMatchers("/api/**") // для простоты отключаем CSRF на API
+                        .ignoringRequestMatchers("/api/**", "/logout") // для простоты отключаем CSRF на API
                 );
 
         return http.build();

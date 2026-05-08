@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск - VideoHost</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/static/css/main.css}">
+</head>
+<body>
+<nav class="top-bar">
+    <div class="navbar-left">
+        <a href="/main" class="logo">
+            <i class="fab fa-youtube"></i>
+            <span>VideoHost</span>
+        </a>
+    </div>
+    <div class="navbar-right">
+        <a href="/channel" class="btn-secondary" style="text-decoration:none;">
+            <i class="fas fa-user"></i> Мой канал
+        </a>
+    </div>
+</nav>
+
+<div class="container" style="max-width:1200px; margin: 30px auto;">
+    <h2 id="searchTitle" style="margin-bottom:20px;"></h2>
+    <div id="searchResults" class="video-grid"></div>
+    <button id="loadMoreResults" class="btn btn-secondary" style="display:block; margin: 20px auto;">Загрузить еще</button>
+    <div id="loadingSpinner" style="display:none; text-align:center;">Загрузка...</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script th:src="@{/static/js/search.js}"></script>
+</body>
+</html>

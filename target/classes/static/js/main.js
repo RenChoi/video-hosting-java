@@ -1,4 +1,24 @@
 $(document).ready(function() {
+    // Аватар
+    $.getJSON('/api/auth/me', function(user) {
+        if (user.avatarUrl) {
+            $('#profileAvatar').attr('src', user.avatarUrl);
+        }
+    });
+
+    // Кнопка выхода
+    $(document).ready(function() {
+        $('#logoutLink').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            console.log('CLICK');
+
+            $.post('/logout')
+                .done(() => window.location.href = '/auth')
+                .fail(err => console.error(err));
+        });
+    });
 
     // Кнопка загрузки видео
     $('.upload-btn').on('click', function() {
@@ -18,24 +38,15 @@ $(document).ready(function() {
     });
 
     // Закрытие меню при клике вне
-    $(document).on('click', function() {
-        $('#profileMenu').removeClass('show');
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('#profileMenu, #profileBtn').length) {
+            $('#profileMenu').removeClass('show');
+        }
         $('.search-suggestions').removeClass('show');
     });
 
     $('#profileMenu').on('click', function(e) {
         e.stopPropagation();
-    });
-
-    // Панель фильтров
-    $('#filterBtn').on('click', function() {
-        $('#filterPanel').addClass('show');
-        $('<div class="overlay"></div>').appendTo('body').addClass('show');
-    });
-
-    $('#closeFilters, .overlay').on('click', function() {
-        $('#filterPanel').removeClass('show');
-        $('.overlay').remove();
     });
 
     // Поиск с подсказками
@@ -106,77 +117,6 @@ $(document).ready(function() {
 
     function performSearch(query) {
         window.location.href = `/search?q=${encodeURIComponent(query)}`;
-    }
-
-    // Фильтры
-    $('.apply-filters').on('click', function() {
-        const filters = collectFilters();
-        applyFilters(filters);
-        $('#filterPanel').removeClass('show');
-        $('.overlay').remove();
-    });
-
-    $('.reset-filters').on('click', function() {
-        $('.filter-panel input[type="checkbox"]').prop('checked', false);
-        $('.filter-panel input[type="radio"][value="any"]').prop('checked', true);
-        $('.filter-panel select').val('any');
-    });
-
-    function collectFilters() {
-        const genres = [];
-        $('.filter-group input[type="checkbox"]:checked').each(function() {
-            genres.push($(this).val());
-        });
-
-        const duration = $('input[name="duration"]:checked').val();
-        const uploadDate = $('.filter-group select').first().val();
-        const sortBy = $('.filter-group select').last().val();
-
-        return {
-            genres: genres,
-            duration: duration,
-            uploadDate: uploadDate,
-            sortBy: sortBy
-        };
-    }
-
-    function applyFilters(filters) {
-        $.ajax({
-            url: '/api/videos/filter',
-            method: 'POST',
-            contentType: 'application/json',
-            data: JSON.stringify(filters),
-            success: function(videos) {
-                updateVideoGrid(videos);
-            }
-        });
-    }
-
-    // Категории
-    $('.category-btn').on('click', function() {
-        $('.category-btn').removeClass('active');
-        $(this).addClass('active');
-
-        const category = $(this).text().toLowerCase();
-        loadVideosByCategory(category);
-    });
-
-    function loadVideosByCategory(category) {
-        showLoading();
-
-        $.ajax({
-            url: '/api/videos',
-            method: 'GET',
-            data: { category: category },
-            success: function(videos) {
-                updateVideoGrid(videos);
-                hideLoading();
-            },
-            error: function() {
-                hideLoading();
-                showError('Не удалось загрузить видео');
-            }
-        });
     }
 
     // Обновление сетки видео

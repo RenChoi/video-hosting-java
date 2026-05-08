@@ -1,8 +1,11 @@
 package com.videohosting.service;
 
+import com.videohosting.dto.ChannelDTO;
 import com.videohosting.model.Channel;
 import com.videohosting.model.User;
 import com.videohosting.repository.ChannelRepository;
+import com.videohosting.repository.UserRepository;
+import com.videohosting.repository.VideoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,13 +24,56 @@ import java.util.UUID;
 public class ChannelService {
 
     private final ChannelRepository channelRepository;
+    private final UserRepository userRepository;
+    private final VideoRepository videoRepository;
 
     public Optional<Channel> findByOwner(User owner) {
         return channelRepository.findByOwner(owner);
     }
 
+    private ChannelDTO mapToDTO(Channel channel) {
+        return new ChannelDTO(
+                channel.getId(),
+                channel.getName(),
+                channel.getDescription(),
+                channel.getAvatarUrl(),
+                channel.getSubscribersCount(),
+                channel.getTotalViews(),
+                channel.getCreatedAt()
+        );
+    }
+
+    public ChannelDTO getChannelById(Long channelId) {
+        Channel channel = channelRepository.findById(channelId)
+                .orElseThrow(() -> new RuntimeException("Channel not found"));
+        return mapToDTO(channel);
+    }
+
+    public ChannelDTO getChannelByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        Channel channel = channelRepository.findByOwner(user)
+                .orElseThrow(() -> new RuntimeException("Channel not found"));
+        long totalViews = videoRepository.sumViewsByChannel(channel);
+        channel.setTotalViews((int)totalViews); // временно обновим поле
+        return new ChannelDTO(
+                channel.getId(),
+                channel.getName(),
+                channel.getDescription(),
+                channel.getAvatarUrl(),
+                channel.getSubscribersCount(),
+                channel.getTotalViews(),
+                channel.getCreatedAt()
+        );
+    }
+
     @Transactional
-    public Channel updateChannel(Channel channel, String name, String description, MultipartFile avatar) {
+    public ChannelDTO updateChannel(String username, String name, String description, MultipartFile avatar) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        Channel channel = channelRepository.findByOwner(user)
+                .orElseThrow(() -> new RuntimeException("Channel not found"));
+
         if (name != null && !name.isBlank()) {
             channel.setName(name);
         }
@@ -35,10 +81,14 @@ public class ChannelService {
             channel.setDescription(description);
         }
         if (avatar != null && !avatar.isEmpty()) {
-            String avatarUrl = saveAvatar(avatar);
+            String avatarUrl = saveAvatar(avatar); // тот же метод, что и раньше
             channel.setAvatarUrl(avatarUrl);
+            user.setAvatarUrl(avatarUrl);
+            userRepository.save(user);
         }
-        return channelRepository.save(channel);
+
+        channelRepository.save(channel);
+        return mapToDTO(channel);
     }
 
     private String saveAvatar(MultipartFile file) {

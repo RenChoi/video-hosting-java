@@ -1,0 +1,99 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: #f9f9f9;
+}
+.navbar {
+    background: white;
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.back-btn {
+    color: #606060;
+    font-size: 20px;
+    margin-right: 20px;
+    text-decoration: none;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #212121;
+    font-weight: 600;
+    font-size: 20px;
+}
+.logo i {
+    color: #ff0000;
+    font-size: 28px;
+}
+.playlist-page-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 24px;
+}
+#playlistInfo {
+    margin-bottom: 30px;
+}
+#playlistName {
+    font-size: 28px;
+    color: #212121;
+    margin-bottom: 5px;
+}
+#playlistCount {
+    color: #606060;
+    font-size: 14px;
+}
+.playlist-video-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.playlist-video-item:hover {
+    background: #f0f0f0;
+}
+.playlist-video-item img {
+    width: 160px;
+    height: 90px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.playlist-video-info {
+    flex: 1;
+}
+.playlist-video-info .video-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #212121;
+    margin-bottom: 5px;
+}
+.playlist-video-info .video-meta {
+    font-size: 13px;
+    color: #606060;
+}
+.remove-video-btn {
+    background: none;
+    border: none;
+    color: #909090;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: color 0.2s;
+}
+.remove-video-btn:hover {
+    color: #cc0000;
+}

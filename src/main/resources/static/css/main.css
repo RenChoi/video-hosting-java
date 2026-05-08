@@ -104,15 +104,22 @@ body {
 
 /* Верхняя панель */
 .top-bar {
-    background: white;
-    padding: 10px 20px;
     display: flex;
     align-items: center;
-    gap: 20px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    justify-content: space-between;  /* раскидывает элементы по краям */
+    padding: 0 16px;
+    height: 56px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     position: sticky;
     top: 0;
     z-index: 100;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;                  /* расстояние между кнопкой "Загрузить" и аватаркой */
 }
 
 .menu-toggle {
@@ -132,9 +139,9 @@ body {
 
 /* Поиск */
 .search-container {
-    flex: 1;
+    flex: 1;                    /* занимает всё доступное пространство */
     max-width: 600px;
-    position: relative;
+    margin: 0 auto;             /* центрирует поиск */
 }
 
 .search-wrapper {

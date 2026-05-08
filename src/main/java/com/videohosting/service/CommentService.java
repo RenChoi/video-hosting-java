@@ -1,6 +1,7 @@
 package com.videohosting.service;
 
 import com.videohosting.dto.CommentDTO;
+import com.videohosting.model.Channel;
 import com.videohosting.model.Comment;
 import com.videohosting.model.User;
 import com.videohosting.model.Video;
@@ -27,7 +28,7 @@ public class CommentService {
                         comment.getId(),
                         comment.getText(),
                         comment.getAuthor().getUsername(),
-                        comment.getAuthor().getAvatarUrl(),
+                        getAvatarUrl(comment.getAuthor()),
                         comment.getRating(),
                         comment.getLikesCount(),
                         comment.getCreatedAt()
@@ -52,8 +53,8 @@ public class CommentService {
         return new CommentDTO(
                 comment.getId(),
                 comment.getText(),
-                user.getUsername(),
-                user.getAvatarUrl(),
+                comment.getAuthor().getUsername(),
+                getAvatarUrl(comment.getAuthor()),   // ← вместо comment.getAuthor().getAvatarUrl()
                 comment.getRating(),
                 comment.getLikesCount(),
                 comment.getCreatedAt()
@@ -69,5 +70,17 @@ public class CommentService {
 
     public long countByVideoId(Long videoId) {
         return commentRepository.countByVideoId(videoId);
+    }
+
+    private String getAvatarUrl(User author) {
+        if (author.getAvatarUrl() != null) {
+            return author.getAvatarUrl();
+        }
+        // Загружаем канал автора (ленивая загрузка)
+        Channel channel = author.getChannel();
+        if (channel != null) {
+            return channel.getAvatarUrl();
+        }
+        return null; // fallback к заглушке на фронте
     }
 }

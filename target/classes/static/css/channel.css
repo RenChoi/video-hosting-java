@@ -1,0 +1,559 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9f9f9;
+        }
+
+        /* Профиль и выпадающее меню */
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .profile-btn img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+            padding: 8px 0;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f5f5f5;
+        }
+
+        .dropdown-menu a i {
+            width: 20px;
+            color: #666;
+        }
+
+        /* Навигация */
+        .navbar {
+            background: white;
+            padding: 0 20px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #606060;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .menu-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: #ff0000;
+        }
+
+        .logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #212121;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .upload-btn {
+            padding: 8px 16px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .upload-btn:hover {
+            background: #cc0000;
+        }
+
+        .profile-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .profile-btn img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        /* Плейлисты */
+        .playlist-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .playlist-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .playlist-header:hover {
+            background: #f8f8f8;
+        }
+
+        .playlist-header > i:first-child {
+            font-size: 24px;
+            color: #ff0000;
+        }
+
+        .playlist-card i {
+            font-size: 24px;
+            color: #ff0000;
+        }
+
+        .playlist-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .playlist-info strong {
+            font-size: 16px;
+            color: #212121;
+        }
+
+        .playlist-info span {
+            font-size: 14px;
+            color: #606060;
+        }
+
+        .expand-icon {
+            color: #909090;
+            font-size: 14px;
+        }
+
+        .load-more-in-playlist {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px;
+            background: transparent;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            color: #065fd4;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .load-more-in-playlist:hover {
+            background: #f0f0f0;
+        }
+
+        /* Список видео внутри плейлиста */
+        .playlist-videos {
+            border-top: 1px solid #e5e5e5;
+            padding: 8px 16px;
+            background: #fafafa;
+        }
+
+        .playlist-video-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .playlist-video-item:last-child {
+            border-bottom: none;
+        }
+
+        .playlist-video-item img {
+            width: 120px;
+            height: 68px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .playlist-video-info {
+            flex: 1;
+        }
+
+        .playlist-video-info .video-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #212121;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .playlist-video-info .video-meta {
+            font-size: 12px;
+            color: #606060;
+        }
+
+        /* Баннер канала */
+        .channel-banner {
+            height: 200px;
+            background: linear-gradient(135deg, #ff0000 0%, #ff6b00 100%);
+            position: relative;
+        }
+
+        /* Информация канала */
+        .channel-info-container {
+            background: white;
+            padding: 16px 0;
+            border-bottom: 1px solid #e5e5e5;
+            position: relative;
+            z-index: 1;
+            overflow: visible;
+        }
+
+        .channel-info-wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .channel-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-top: -40px;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: relative;        /* обязательно */
+            z-index: 2;                /* поверх баннера */
+            background: white;         /* чтобы border не просвечивал */
+        }
+
+        .channel-details {
+            flex: 1;
+        }
+
+        .channel-details h1 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #212121;
+            margin-bottom: 4px;
+        }
+
+        .channel-stats {
+            color: #606060;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .channel-description {
+            color: #212121;
+            font-size: 14px;
+            line-height: 1.5;
+            max-width: 600px;
+        }
+
+        .channel-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-subscribe {
+            padding: 10px 20px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-subscribe:hover {
+            background: #cc0000;
+        }
+
+        .btn-edit {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            color: #212121;
+            border: none;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-edit:hover {
+            background: #e0e0e0;
+        }
+
+        /* Вкладки */
+        .channel-tabs {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            gap: 32px;
+            border-bottom: 1px solid #e5e5e5;
+            background: white;
+        }
+
+        .channel-tab {
+            padding: 16px 0;
+            color: #606060;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .channel-tab:hover {
+            color: #212121;
+        }
+
+        .channel-tab.active {
+            color: #ff0000;
+            border-bottom-color: #ff0000;
+        }
+
+        /* Контент */
+        .channel-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px 16px;
+        }
+
+        .video-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            margin-bottom: 12px;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .video-info {
+            display: flex;
+            gap: 12px;
+        }
+
+        .video-details h3 {
+            font-size: 15px;
+            font-weight: 500;
+            color: #212121;
+            margin-bottom: 6px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-meta {
+            color: #606060;
+            font-size: 13px;
+        }
+
+        .video-meta span {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 80px;
+            color: #909090;
+            margin-bottom: 24px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #212121;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #606060;
+            margin-bottom: 24px;
+        }
+
+        /* Статистика */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            font-weight: 500;
+            color: #212121;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #606060;
+            font-size: 14px;
+        }
+
+        /* Модальное окно */
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #e5e5e5;
+            padding: 20px 24px;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);
+        }
+
+        .char-counter {
+            text-align: right;
+            color: #606060;
+            font-size: 13px;
+            margin-top: 4px;
+        }
